@@ -4,8 +4,14 @@
   <meta charset="UTF-8">
   <title>Power BI Guide</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Docsify core script -->
-
+  <!-- Docsify e il tema sono inclusi nel repository (cartella vendor/), non
+       presi da unpkg: la guida non contatta servizi esterni e non cambia da
+       sola quando esce una nuova versione di docsify.
+       Versioni: docsify 4.13.1 (il file lib/docsify.min.js del pacchetto npm
+       docsify@5.1.0, lo stesso che prima arrivava da unpkg) e
+       docsify-themeable 0.9.0. Docsify 4 non e' piu' mantenuto: il passaggio
+       a docsify 5 (cartella dist/ del pacchetto) richiede di rivedere il tema. -->
+  <link rel="stylesheet" href="vendor/docsify-themeable/theme-simple.css">
 </head>
 <body>
   <div id="app">Loading...</div>
@@ -17,10 +23,12 @@
       loadSidebar: true,
       subMaxLevel: 2,
       themeColor: '#0078d7', // blu Power BI
+      // emoji del sistema invece delle immagini scaricate da GitHub
+      nativeEmoji: true,
     };
   </script>
-  
-  <script src="//unpkg.com/docsify/lib/docsify.min.js"></script>
-  <link rel="stylesheet" href="//unpkg.com/docsify-themeable@0/dist/css/theme-simple.css">
+
+  <!-- Docsify core script -->
+  <script src="vendor/docsify/docsify.min.js"></script>
 </body>
 </html>
